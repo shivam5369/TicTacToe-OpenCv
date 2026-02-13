@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Tic-Tac-Toe Vision</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --background-color: #1a1a2e; --primary-color: #e94560; --font-color: #f0f0f0; --border-color: #0f3460; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--background-color); color: var(--font-color); margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+        .container { width: 100%; max-width: 900px; text-align: center; }
+        h1 { font-size: 2.5em; color: var(--primary-color); text-shadow: 0 0 10px rgba(233, 69, 96, 0.5); margin-bottom: 0.5em; }
+        p { font-size: 1.1em; color: #c0c0c0; margin-bottom: 1.5em; }
+        .controls button { background-color: var(--primary-color); color: var(--font-color); border: none; padding: 12px 28px; border-radius: 50px; cursor: pointer; font-size: 1em; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+        .controls button:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(233, 69, 96, 0.4); background-color: #ff5777; }
+        .video-container { border: 3px solid var(--border-color); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); background-color: #000; display: inline-block; line-height: 0; }
+        #video-feed { max-width: 100%; height: auto; display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tic-Tac-Toe Vision 🤖</h1>
+        <p>Select a mode, then use your finger to play on the virtual board!</p>
+        <div class="controls">
+            <form action="/set_mode" method="POST" style="display:inline;">
+                <input type="hidden" name="mode" value="pvp">
+                <button type="submit">👤 vs 👤 Player</button>
+            </form>
+            <form action="/set_mode" method="POST" style="display:inline;">
+                <input type="hidden" name="mode" value="pva">
+                <button type="submit">👤 vs 🤖 AI</button>
+            </form>
+            <form action="/reset_game" method="POST" style="display:inline;">
+                <button type="submit">🔄 Reset Game</button>
+            </form>
+        </div>
+        <div class="video-container">
+            <img id="video-feed" src="{{ url_for('video_feed') }}" width="800" height="600" alt="Video Feed">
+        </div>
+    </div>
+</body>
+</html>
